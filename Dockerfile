@@ -36,7 +36,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 # debian13: its ca-certificates (20250419+deb13u1) drops the emSign ECC Root CA - G3 and
 # AAA Certificate Services roots behind the compromised eMudhra intermediates;
 # static-debian12 still ships both.
-FROM gcr.io/distroless/static-debian13:nonroot@sha256:d62067879de890a1def9da0e7766b7d20810a5e5555cef8506b752437d7a3e88 AS base
+FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5 AS base
 LABEL org.opencontainers.image.source="https://github.com/opendefensecloud/machine-controller-manager-provider-hcloud"
 
 WORKDIR /
