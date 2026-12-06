@@ -5,7 +5,7 @@
 # arch (GOOS/GOARCH below). This avoids QEMU emulation of the whole Go toolchain.
 # Go >= 1.26.10 is required: it hard-distrusts the compromised eMudhra intermediates
 # (CVE-2026-111943, golang/go#82345) in crypto/x509, independent of the CA bundle.
-FROM --platform=$BUILDPLATFORM golang:1.26.10@sha256:672c944cfd07599b5f1bb179869270cdc94c6254e41db4d431259693cb286b82 AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 AS builder
 
 ARG TARGETOS
 ARG TARGETARCH
