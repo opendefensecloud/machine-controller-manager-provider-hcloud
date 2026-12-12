@@ -1,0 +1,46 @@
+name: security:autofix-merge
+
+# Merges the autofix/govulncheck PR opened by security:scan once go:test has passed on its
+# head commit and every other check on the PR is green. The repository needs neither
+# auto-merge nor required checks for this. Turn it off with the repository variable
+# AUTOFIX_AUTOMERGE=false.
+#
+# workflow_run runs this file from main with main's permissions; the PR branch only
+# supplies the commit SHA, which is matched against the PR head before merging.
+on:
+  workflow_run:
+    workflows:
+      - go:test
+    types:
+      - completed
+
+permissions: {}
+
+jobs:
+  merge:
+    if: >-
+      vars.AUTOFIX_AUTOMERGE != 'false'
+      && github.event.workflow_run.event == 'pull_request'
+      && github.event.workflow_run.conclusion == 'success'
+      && github.event.workflow_run.head_branch == 'autofix/govulncheck'
+      && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Merge autofix/govulncheck
+        env:
+          # A merge made with GITHUB_TOKEN would not start the push workflows on main,
+          # so security:scan would not release the fix.
+          GH_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          pr=$(gh pr list --head autofix/govulncheck --state open --json number,headRefOid \
+            --jq ".[] | select(.headRefOid == \"$HEAD_SHA\") | .number")
+          if [[ -z $pr ]]; then
+            echo "no open autofix PR at $HEAD_SHA; nothing to merge"
+            exit 0
+          fi
+          # Waits for the remaining checks; fails if any of them fails.
+          gh pr checks "$pr" --watch --fail-fast --interval 20
+          gh pr merge "$pr" --squash --delete-branch --match-head-commit "$HEAD_SHA"
