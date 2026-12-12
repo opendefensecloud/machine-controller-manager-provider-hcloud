@@ -27,4 +27,8 @@ jobs:
       - name: Test
         run: go test ./... -race
       - name: Vulnerability scan
-        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+        # pipefail (implied by an explicit `shell: bash`) so a govulncheck error is not masked by the filter;
+        # hack/govulncheck-filter.sh documents the allowlisted false positives.
+        shell: bash
+        # renovate: datasource=go depName=golang.org/x/vuln
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 -format json ./... | bash hack/govulncheck-filter.sh

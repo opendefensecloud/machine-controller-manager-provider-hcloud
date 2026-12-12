@@ -1,0 +1,165 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": [
+        "security:gomodIndirectSecurityUpdates"
+    ],
+    "osvVulnerabilityAlerts": true,
+    "vulnerabilityAlerts": {
+        "groupName": "vulnerable dependencies",
+        "automerge": true,
+        "minimumReleaseAge": null,
+        "addLabels": [
+            "security"
+        ]
+    },
+    "gitIgnoredAuthors": [
+        "renovate@whitesourcesoftware.com"
+    ],
+    "assignees": [
+        "christianhuening"
+    ],
+    "baseBranchPatterns": [
+        "main"
+    ],
+    "dependencyDashboard": {
+        "enabled": true
+    },
+    "automerge": false,
+    "platformAutomerge": false,
+    "platformCommit": "enabled",
+    "prHourlyLimit": 0,
+    "prConcurrentLimit": 0,
+    "lockFileMaintenance": {
+        "enabled": false
+    },
+    "forkProcessing": "enabled",
+    "enabledManagers": [
+        "gomod",
+        "custom.regex",
+        "github-actions",
+        "dockerfile"
+    ],
+    "prCreation": "immediate",
+    "rebaseWhen": "behind-base-branch",
+    "semanticCommits": "disabled",
+    "addLabels": [
+        "version-bump"
+    ],
+    "separateMajorMinor": true,
+    "separateMultipleMajor": true,
+    "postUpdateOptions": [
+        "gomodTidy"
+    ],
+    "customManagers": [
+        {
+            "description": "Tool versions pinned as `go run|install <module>@<version>` inside workflow run: blocks are invisible to the gomod and github-actions managers.",
+            "customType": "regex",
+            "managerFilePatterns": [
+                "/^\\.github/workflows/.+\\.ya?ml$/"
+            ],
+            "matchStrings": [
+                "# renovate: datasource=(?<datasource>.+?) depName=(?<depName>.+?)( versioning=(?<versioning>.+?))?\\s+run: go (?:run|install) \\S+@(?<currentValue>v\\S+)"
+            ]
+        }
+    ],
+    "packageRules": [
+        {
+            "matchManagers": [
+                "gomod"
+            ],
+            "addLabels": [
+                "go module"
+            ]
+        },
+        {
+            "matchManagers": [
+                "gomod"
+            ],
+            "groupName": "k8s",
+            "matchPackageNames": [
+                "k8s.io/api",
+                "k8s.io/apimachinery",
+                "k8s.io/code-generator",
+                "k8s.io/component-base"
+            ]
+        },
+        {
+            "matchManagers": [
+                "gomod"
+            ],
+            "groupName": "gardener",
+            "matchPackageNames": [
+                "github.com/gardener/gardener",
+                "github.com/gardener/gardener/hack/tools"
+            ]
+        },
+        {
+            "description": "Stay on the k8s minor gardener builds on (gardener v1.156: k8s 0.37).",
+            "matchManagers": [
+                "gomod"
+            ],
+            "matchPackageNames": [
+                "k8s.io/**"
+            ],
+            "matchCurrentVersion": "<1.0.0",
+            "allowedVersions": "<0.38.0"
+        },
+        {
+            "description": "Follow gardener's Go line: gardener v1.156 requires go >= 1.27.3. Caps the go directive and the golang builder image below 1.28 until gardener moves; patch releases still flow.",
+            "matchDatasources": [
+                "golang-version",
+                "docker"
+            ],
+            "matchPackageNames": [
+                "go",
+                "golang"
+            ],
+            "allowedVersions": "<1.28"
+        },
+        {
+            "description": "Go toolchain in one PR: the go directive (go.mod, read by setup-go and govulncheck) and the golang builder image (Dockerfile). A PR that moves only one of them cannot pass govulncheck. rangeStrategy bump makes Renovate rewrite the go directive, which it otherwise leaves alone.",
+            "matchDatasources": [
+                "golang-version",
+                "docker"
+            ],
+            "matchPackageNames": [
+                "go",
+                "golang"
+            ],
+            "groupName": "go toolchain",
+            "rangeStrategy": "bump"
+        },
+        {
+            "description": "Merge low-risk updates once every check is green (go:test runs build, vet, tests and govulncheck). Renovate merges them itself on its next run (platformAutomerge false), so the repository needs neither auto-merge nor required checks. gardener, k8s and MCM minors stay manual.",
+            "matchUpdateTypes": [
+                "patch",
+                "digest",
+                "pin",
+                "pinDigest"
+            ],
+            "automerge": true
+        },
+        {
+            "matchManagers": [
+                "github-actions"
+            ],
+            "matchUpdateTypes": [
+                "minor"
+            ],
+            "automerge": true
+        },
+        {
+            "description": "Supply-chain buffer for third-party updates that are merged without review. Not for the Go toolchain (security fixes); vulnerability fixes skip it (vulnerabilityAlerts).",
+            "matchUpdateTypes": [
+                "minor",
+                "patch",
+                "digest"
+            ],
+            "matchPackageNames": [
+                "!go",
+                "!golang"
+            ],
+            "minimumReleaseAge": "3 days"
+        }
+    ]
+}
