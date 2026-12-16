@@ -8,7 +8,7 @@ require (
 	github.com/gardener/gardener/hack/tools v1.156.0
 	github.com/gardener/machine-controller-manager v0.63.2
 	github.com/hetznercloud/hcloud-go/v2 v2.54.0
-	github.com/onsi/ginkgo/v2 v2.36.0
+	github.com/onsi/ginkgo/v2 v2.37.0
 	github.com/onsi/gomega v1.45.0
 	github.com/spf13/pflag v1.1.0
 	go.uber.org/mock v0.6.0
