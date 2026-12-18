@@ -6,7 +6,7 @@ require (
 	github.com/ahmetb/gen-crd-api-reference-docs v0.3.0
 	github.com/gardener/gardener v1.156.0
 	github.com/gardener/gardener/hack/tools v1.156.0
-	github.com/gardener/machine-controller-manager v0.63.2
+	github.com/gardener/machine-controller-manager v0.64.0
 	github.com/hetznercloud/hcloud-go/v2 v2.54.0
 	github.com/onsi/ginkgo/v2 v2.36.0
 	github.com/onsi/gomega v1.45.0
