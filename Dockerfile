@@ -6,7 +6,7 @@
 # Go >= 1.26.11 is required: 1.26.10 hard-distrusts the compromised eMudhra intermediates
 # (CVE-2026-111943, golang/go#82345) in crypto/x509, independent of the CA bundle;
 # 1.26.11 fixes the net/http MaxBytesReader header race (GO-2026-6859).
-FROM --platform=$BUILDPLATFORM golang:1.27.5@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27.5@sha256:6d027efad34ec364b07fab03a7e27202f8be911509c6145fd7c35cdc5f251f3c AS builder
 
 ARG TARGETOS
 ARG TARGETARCH
