@@ -23,10 +23,10 @@ github.com/fsnotify/fsnotify v1.10.1 h1:b0/UzAf9yR5rhf3RPm9gf3ehBPpf0oZKIjtpKrx5
 github.com/fsnotify/fsnotify v1.10.1/go.mod h1:TLheqan6HD6GBK6PrDWyDPBaEV8LspOxvPSjC+bVfgo=
 github.com/fxamacker/cbor/v2 v2.10.0 h1:HVF3T5vYwLqO81ebPirWEPNv2SMrUMD3HLnKgEr6uWE=
 github.com/fxamacker/cbor/v2 v2.10.0/go.mod h1:uSwlToFuT9BZAKRxxVm3qQC8DR4tlWl7D6pf20iRYH4=
-github.com/gardener/gardener v1.156.0 h1:n8DNiWcah537yewZWk/3sgEE2Ifg4niLmlEzswJAlCI=
-github.com/gardener/gardener v1.156.0/go.mod h1:Wjc05vzmmKQ8J4hkbm4PB2qVpTh/3iUnnQNksh4pHp0=
-github.com/gardener/gardener/hack/tools v1.156.0 h1:+ZODjvlTC6yKN8A87bDgZpwOiv7VJjUVCshLHDHdnBg=
-github.com/gardener/gardener/hack/tools v1.156.0/go.mod h1:zUlnD3ICVVOmTRO8MepPmW62wcnCypEdoTe4gw5gr7k=
+github.com/gardener/gardener v1.156.1 h1:b19F2kAhYKn+qUcTRAFgNBwGZ/2SsJo5q/mjwZ7XsHY=
+github.com/gardener/gardener v1.156.1/go.mod h1:Rbc7jLfTyoLtApP9F1kkuxSv49ezdyjVlUjU3z+adsk=
+github.com/gardener/gardener/hack/tools v1.156.1 h1:PmFRJJBJ0OOiqxkLqIEGytwSEFHJkOl2+sVto1ztVYE=
+github.com/gardener/gardener/hack/tools v1.156.1/go.mod h1:kNxSk/pX5MP8Ircy3aXvcCkIjbPZq7AHa+CaVAR2ndI=
 github.com/gardener/machine-controller-manager v0.63.2 h1:KEuXZnoMZFcji+6u7/NEQUiYTE+rInL3mRBDKcpaenw=
 github.com/gardener/machine-controller-manager v0.63.2/go.mod h1:MU2Cyrwvh+jYYvRUGxUMx8LNmFUvGog01YHlpsCiRrM=
 github.com/gkampitakis/ciinfo v0.3.5 h1:DBDxDsyaU4NPX5cP9xb0GtrexgeVHprzN3GnJnESv4g=
